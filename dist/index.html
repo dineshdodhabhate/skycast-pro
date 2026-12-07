@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>SkyCast Pro | Weather outlook</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="bar"><b class="brand"><span>◒</span> SkyCast <small>PRO</small></b>
+            <nav><a href="#overview">Overview</a><a href="#planner">Activity planner</a><a href="#week">Forecast</a>
+            </nav><button id="unit" aria-label="Switch temperature unit">°C / °F</button>
+        </div>
+    </header>
+    <main id="overview">
+        <div class="intro">
+            <div>
+                <div class="eyebrow">WEATHER DASHBOARD</div>
+                <h1>Weather outlook</h1>
+            </div>
+            <div class="search">
+                <form id="search"><input id="query" required minlength="2" aria-label="City name"
+                        placeholder="Search a city…" autocomplete="off"><button>Search</button></form>
+                <div id="results" aria-live="polite"></div>
+            </div>
+        </div>
+        <div class="grid">
+            <div class="hero">
+                <div class="terrain far"></div>
+                <div class="terrain mid"></div>
+                <div class="terrain near"></div>
+                <div class="heroContent">
+                    <div class="eyebrow" id="source"></div>
+                    <h2 id="city"></h2>
+                    <div id="date"></div>
+                    <div id="temp"></div><strong id="condition"></strong>
+                    <div id="metrics"></div>
+                </div>
+            </div>
+            <section id="planner">
+                <div class="eyebrow accent">ACTIVITY PLANNER</div>
+                <h2>Find your window</h2>
+                <p>Compare the next 24 hours for your plans.</p>
+                <div class="controls"><label>Activity<select id="activity">
+                            <option>Walking</option>
+                            <option>Running</option>
+                            <option>Cycling</option>
+                            <option>Photography</option>
+                        </select></label><label>Duration<select id="duration">
+                            <option value="1">1 hour</option>
+                            <option value="2">2 hours</option>
+                            <option value="3">3 hours</option>
+                        </select></label></div>
+                <div id="windows"></div>
+                <details>
+                    <summary>How the score works</summary>
+                    <p id="method"></p>
+                </details>
+            </section>
+        </div>
+        <section>
+            <div class="sectionHead">
+                <h2>Hourly outlook</h2><span>Next 24 hours</span>
+            </div>
+            <div id="hours"></div>
+        </section>
+        <section id="week">
+            <div class="sectionHead">
+                <h2>Seven-day forecast</h2><span>Daily range</span>
+            </div>
+            <div id="days"></div>
+        </section>
+        <footer>
+            <div id="status" role="status"></div><button id="refresh">Refresh weather</button><a
+                href="https://open-meteo.com/">Weather by Open-Meteo</a>
+        </footer>
+    </main>
+</body>
+
+</html>
